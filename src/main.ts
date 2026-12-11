@@ -27,12 +27,22 @@ async function configureNativeShell(): Promise<void> {
   }
 }
 
+function trySoftLandscapeLock(): void {
+  const orientation = screen.orientation as
+    | (ScreenOrientation & { lock?: (mode: string) => Promise<void> })
+    | undefined;
+  if (orientation?.lock) {
+    void orientation.lock('landscape').catch(() => {});
+  }
+}
+
 async function bootstrap(): Promise<void> {
   const viewport = document.getElementById('viewport');
   const hudRoot = document.getElementById('hud-root');
   if (!viewport || !hudRoot) throw new Error('Missing #viewport or #hud-root');
 
   await configureNativeShell();
+  window.addEventListener('pointerdown', trySoftLandscapeLock, { once: true });
 
   let sceneRef: EverBreezeScene | null = null;
   const sim = new SimulationController(() =>

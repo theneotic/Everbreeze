@@ -19,8 +19,8 @@
    - `simulationLoop.ts`: Decoupled `50ms` simulation loop with zero imports from `three` or DOM and zero gameplay math inside `requestAnimationFrame`.
 4. **Sunlit 3D Studio & Two-Thumb Landscape HUD (`src/scene/`, `src/ui/`)**
    - Three.js `0.187.0` renderer (`PCFShadowMap`, `ACESFilmicToneMapping`, DPR <= `1.5`, `performance.now()` delta loop, `.dispose()` cleanup).
-   - Single-draw-call `64`-trail temperature-colored 3D `AirflowRibbons`, `InstancedMesh` Venetian blinds, animated `Male_Casual.glb` character, 3 cameras (`ISO 3D`, `3RD`, `1ST`), interactive Window, Blinds, Ceiling Fan, Split AC, Sofa (with aligned cushion sit pose), Desk, and lounge TV on `Drawer_2`.
-   - Frosted-glass monochrome landscape HUD (`env(safe-area-inset-*)` padding, zero emoji clutter, virtual thumbstick, `INTERACT` button + context cue, Upgrades & Settings modals, and Capacitor `backButton` stack).
+   - Single-draw-call `64`-trail temperature-colored 3D `AirflowRibbons`, `InstancedMesh` Venetian blinds, animated `Male_Casual.glb` character, 3 cameras (`ISO 3D`, `3RD`, `1ST`), single-finger orbit + two-finger pinch-to-zoom, interactive Window, Blinds, Ceiling Fan, Split AC, Sofa (with aligned cushion sit pose), Desk, and lounge TV on `Drawer_2`.
+   - Frosted-glass monochrome landscape HUD (`env(safe-area-inset-*)` padding, zero emoji clutter, virtual thumbstick, `INTERACT` button + context cue, dismissible portrait rotate prompt, Upgrades & Settings modals, soft screen-orientation lock, and Capacitor `backButton` stack).
 
 ## Verified Results
 - `npx tsc --noEmit`: Passed (`0` errors).

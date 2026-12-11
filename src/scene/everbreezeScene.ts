@@ -34,10 +34,12 @@ export class EverBreezeScene {
   private orbitDist = 9.4;
 
   private raycaster = new THREE.Raycaster();
+  private activePointers = new Map<number, { x: number; y: number }>();
   private pointerDownPos = { x: 0, y: 0 };
-  private draggingCamera = false;
   private dragPointerId: number | null = null;
   private lastDrag = { x: 0, y: 0 };
+  private lastPinchDist: number | null = null;
+  private didPinch = false;
   private disposed = false;
 
   constructor(
@@ -136,13 +138,34 @@ export class EverBreezeScene {
 
     const canvas = this.renderer.domElement;
     canvas.addEventListener('pointerdown', (e) => {
-      this.draggingCamera = true;
-      this.dragPointerId = e.pointerId;
-      this.pointerDownPos = { x: e.clientX, y: e.clientY };
-      this.lastDrag = { x: e.clientX, y: e.clientY };
+      this.activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      if (this.activePointers.size === 1) {
+        this.didPinch = false;
+        this.lastPinchDist = null;
+        this.dragPointerId = e.pointerId;
+        this.pointerDownPos = { x: e.clientX, y: e.clientY };
+        this.lastDrag = { x: e.clientX, y: e.clientY };
+      } else if (this.activePointers.size === 2) {
+        this.didPinch = true;
+        this.dragPointerId = null;
+        this.lastPinchDist = this.computePinchDistance();
+      }
     });
     window.addEventListener('pointermove', (e) => {
-      if (!this.draggingCamera || e.pointerId !== this.dragPointerId) return;
+      if (!this.activePointers.has(e.pointerId)) return;
+      this.activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+
+      if (this.activePointers.size === 2) {
+        const dist = this.computePinchDistance();
+        if (this.lastPinchDist !== null && dist !== null) {
+          const delta = this.lastPinchDist - dist;
+          this.orbitDist = Math.max(3.5, Math.min(13.5, this.orbitDist + delta * 0.018));
+        }
+        this.lastPinchDist = dist;
+        return;
+      }
+
+      if (e.pointerId !== this.dragPointerId) return;
       const dx = e.clientX - this.lastDrag.x;
       const dy = e.clientY - this.lastDrag.y;
       this.lastDrag = { x: e.clientX, y: e.clientY };
@@ -151,16 +174,30 @@ export class EverBreezeScene {
       const maxPitch = this.cameraMode === 'FIRST' ? 0.55 : 1.15;
       this.orbitPitch = Math.max(minPitch, Math.min(maxPitch, this.orbitPitch + dy * 0.0045));
     });
-    window.addEventListener('pointerup', (e) => {
-      if (e.pointerId !== this.dragPointerId) return;
+    const endPointer = (e: PointerEvent) => {
+      if (!this.activePointers.has(e.pointerId)) return;
+      const wasTapCandidate =
+        !this.didPinch && this.activePointers.size === 1 && e.pointerId === this.dragPointerId;
+      this.activePointers.delete(e.pointerId);
+      this.lastPinchDist = null;
+
+      if (this.activePointers.size === 1) {
+        const [remId, remPos] = Array.from(this.activePointers.entries())[0];
+        this.dragPointerId = remId;
+        this.lastDrag = { x: remPos.x, y: remPos.y };
+        return;
+      }
+
+      if (this.activePointers.size === 0) {
+        this.dragPointerId = null;
+      }
+
+      if (!wasTapCandidate || !this.studio) return;
       const moveDist = Math.hypot(
         e.clientX - this.pointerDownPos.x,
         e.clientY - this.pointerDownPos.y
       );
-      this.draggingCamera = false;
-      this.dragPointerId = null;
-
-      if (moveDist < 8 && this.studio) {
+      if (moveDist < 8) {
         const rect = canvas.getBoundingClientRect();
         const ndc = new THREE.Vector2(
           ((e.clientX - rect.left) / rect.width) * 2 - 1,
@@ -177,7 +214,9 @@ export class EverBreezeScene {
           if (target) this.cb.onInteractTarget(target.id);
         }
       }
-    });
+    };
+    window.addEventListener('pointerup', endPointer);
+    window.addEventListener('pointercancel', endPointer);
     canvas.addEventListener(
       'wheel',
       (e) => {
@@ -186,6 +225,12 @@ export class EverBreezeScene {
       },
       { passive: false }
     );
+  }
+
+  private computePinchDistance(): number | null {
+    if (this.activePointers.size < 2) return null;
+    const pts = Array.from(this.activePointers.values());
+    return Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
   }
 
   private isDescendantOf(node: THREE.Object3D, parent: THREE.Object3D): boolean {

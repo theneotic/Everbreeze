@@ -78,6 +78,11 @@ export class EverBreezeHud {
         </div>
       </div>
 
+      <div class="portrait-hint hud-interactive" id="portrait-hint">
+        <span>Rotate your phone to Landscape for two-thumb controls</span>
+        <button class="hud-btn small" id="btn-dismiss-portrait" type="button">OK</button>
+      </div>
+
       <div id="hud-modal-host"></div>
     `;
 
@@ -113,6 +118,11 @@ export class EverBreezeHud {
       root.querySelector('#hud-stick')!,
       root.querySelector('#hud-stick-knob')!
     );
+
+    const portraitHint = root.querySelector<HTMLElement>('#portrait-hint')!;
+    root.querySelector('#btn-dismiss-portrait')!.addEventListener('click', () => {
+      portraitHint.classList.add('dismissed');
+    });
   }
 
   private bindJoystick(base: HTMLElement, knob: HTMLElement): void {

@@ -411,3 +411,32 @@ body,
     padding: 10px 16px;
   }
 }
+
+.portrait-hint {
+  display: none;
+  position: fixed;
+  top: max(64px, calc(env(safe-area-inset-top) + 56px));
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--ivory);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 8px 12px;
+  gap: 10px;
+  align-items: center;
+  font-size: 12px;
+  font-weight: 600;
+  box-shadow: var(--shadow);
+  z-index: 25;
+  white-space: nowrap;
+}
+
+.portrait-hint.dismissed {
+  display: none !important;
+}
+
+@media (orientation: portrait) and (max-width: 767px) {
+  .portrait-hint {
+    display: flex;
+  }
+}
