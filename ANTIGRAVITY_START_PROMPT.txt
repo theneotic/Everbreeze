@@ -1,0 +1,10 @@
+Read `AGENTS.md`, `docs/DECISION_RECORD.md`, and `docs/MILESTONE_01_SPEC.md` completely before writing any code.
+
+Your task is to scaffold and implement **Milestone 1 ("Studio Breeze & Living Loop")** of **EverBreeze** as a landscape-first, offline-capable web + Capacitor 8 Android APK project.
+
+Execute in this exact order:
+1. Initialize the project with `vite`, `typescript`, `three@0.187.0`, `@types/three`, `vitest`, `@capacitor/core@^8.0.0`, `@capacitor/cli@^8.0.0`, `@capacitor/android@^8.0.0`, `@capacitor/app@^8.0.0`, `@capacitor/haptics@^8.0.0`, and `@capacitor/status-bar@^8.0.0` (keep `capacitor.config.ts` and `.github/workflows/build-apk.yml` intact).
+2. Build the pure TypeScript simulation modules in `src/engine/` (`thermalGrid.ts`, `economy.ts`, `saveManager.ts`, `audio.ts`) with unit tests in `tests/` covering thermal cooling/heating, comfort-to-income math, upgrade purchases, and save sanitization.
+3. Build the sunlit 3D studio scene in `src/scene/` using Three.js `0.187.0` (`PCFShadowMap`, `ACESFilmicToneMapping`, `performance.now()` delta loop, DPR capped at `1.5`, `< 60` draw calls) with an animated 3D resident character, interactive Window, Ceiling Fan, Split AC, furniture, and `64` temperature-colored 3D airflow ribbons.
+4. Build the two-thumb **Landscape** mobile + desktop HUD in `src/ui/` respecting `env(safe-area-inset-*)`, clean frosted-glass/monochrome styling (zero emoji clutter), camera mode toggle (`ISO 3D`, `3RD`, `1ST`), Upgrades drawer, Settings (`Shadows High/Off`, `Reset Save`), and Android hardware back-button handling.
+5. Run `npx tsc --noEmit`, `npm test -- --run`, and `npm run build`, fix any errors, update `docs/PROJECT_MEMORY.md`, and report the verification results.
