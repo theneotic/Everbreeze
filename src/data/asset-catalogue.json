@@ -1,0 +1,131 @@
+{
+  "schemaVersion": 1,
+  "project": "EverBreeze",
+  "unitScale": "1 unit = 1 meter",
+  "pivotConvention": "bottom-center (0, 0, 0), forward +Z",
+  "defaultLicense": "CC0-1.0",
+  "ownedStarterAssets": [
+    {
+      "id": "char_male_casual",
+      "path": "public/assets/characters/Male_Casual.glb",
+      "source": "Quaternius Animated Men",
+      "license": "CC0-1.0",
+      "triangles": 1834,
+      "milestone": "M1"
+    },
+    {
+      "id": "char_male_shirt",
+      "path": "public/assets/characters/Male_Shirt.glb",
+      "source": "Quaternius Animated Men",
+      "license": "CC0-1.0",
+      "triangles": 1836,
+      "milestone": "M2"
+    },
+    {
+      "id": "char_male_longsleeve",
+      "path": "public/assets/characters/Male_LongSleeve.glb",
+      "source": "Quaternius Animated Men",
+      "license": "CC0-1.0",
+      "triangles": 1952,
+      "milestone": "M2"
+    },
+    {
+      "id": "char_male_suit",
+      "path": "public/assets/characters/Male_Suit.glb",
+      "source": "Quaternius Animated Men",
+      "license": "CC0-1.0",
+      "triangles": 2040,
+      "milestone": "M2"
+    },
+    {
+      "id": "anim_ual2_standard",
+      "path": "public/assets/animations/UAL2_Standard.glb",
+      "source": "Quaternius Universal Animation Library 2",
+      "license": "CC0-1.0",
+      "clips": 43,
+      "milestone": "M2"
+    },
+    {
+      "id": "furn_bed_king",
+      "path": "public/assets/props/Bed_King.glb",
+      "source": "Quaternius Ultimate House Interior",
+      "license": "CC0-1.0",
+      "milestone": "M1"
+    },
+    {
+      "id": "furn_couch_medium",
+      "path": "public/assets/props/Couch_Medium1.glb",
+      "source": "Quaternius Ultimate House Interior",
+      "license": "CC0-1.0",
+      "milestone": "M1"
+    },
+    {
+      "id": "furn_drawer_tv",
+      "path": "public/assets/props/Drawer_2.glb",
+      "source": "Quaternius Ultimate House Interior",
+      "license": "CC0-1.0",
+      "milestone": "M1"
+    },
+    {
+      "id": "furn_chair_desk",
+      "path": "public/assets/props/Chair_3.glb",
+      "source": "Quaternius Ultimate House Interior",
+      "license": "CC0-1.0",
+      "milestone": "M1"
+    },
+    {
+      "id": "furn_lamp_floor",
+      "path": "public/assets/props/Light_Floor1.glb",
+      "source": "Quaternius Ultimate House Interior",
+      "license": "CC0-1.0",
+      "milestone": "M1"
+    },
+    {
+      "id": "furn_plant_monstera",
+      "path": "public/assets/props/Houseplant_6.glb",
+      "source": "Quaternius Ultimate House Interior",
+      "license": "CC0-1.0",
+      "milestone": "M1"
+    },
+    {
+      "id": "furn_kitchen_set",
+      "path": "public/assets/props/Kitchen_Bar.glb",
+      "source": "Quaternius Ultimate House Interior",
+      "license": "CC0-1.0",
+      "milestone": "M1"
+    },
+    {
+      "id": "arch_door_3",
+      "path": "public/assets/props/Door_3.glb",
+      "source": "Quaternius Ultimate House Interior",
+      "license": "CC0-1.0",
+      "milestone": "M1"
+    }
+  ],
+  "plannedExpansionAssets": [
+    {
+      "id": "ext_roads_kit",
+      "source": "Kenney City Kit (Roads)",
+      "license": "CC0-1.0",
+      "milestone": "M3"
+    },
+    {
+      "id": "ext_suburban_kit",
+      "source": "Kenney City Kit (Suburban)",
+      "license": "CC0-1.0",
+      "milestone": "M3"
+    },
+    {
+      "id": "ext_nature_kit",
+      "source": "Quaternius Stylized Nature MegaKit",
+      "license": "CC0-1.0",
+      "milestone": "M3"
+    },
+    {
+      "id": "veh_cars_bundle",
+      "source": "Quaternius Cars Bundle / Kenney Car Kit",
+      "license": "CC0-1.0",
+      "milestone": "M4"
+    }
+  ]
+}
